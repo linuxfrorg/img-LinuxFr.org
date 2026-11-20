@@ -16,7 +16,7 @@ RUN go fmt && go vet && go fix \
   && diff ./img.go.bak ./img.go \
   && go build -trimpath -o img-LinuxFr.org
 
-RUN go install golang.org/x/vuln/cmd/govulncheck@v1.9.0 \
+RUN go install golang.org/x/vuln/cmd/govulncheck@v1.10.0 \
   && govulncheck -show verbose ./... \
   && govulncheck -show verbose --mode=binary img-LinuxFr.org
 
