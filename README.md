@@ -148,8 +148,8 @@ Linter for Containerfile:
 ```bash
 for image in Containerfile tests/Containerfile
 do
-  # Test with pinned hadolint/hadolint:v2.15.1-debian
-  docker run --rm --interactive docker.io/hadolint/hadolint@sha256:9a3944b7fddcb947d1ffd90829ac1a6e5c30479223358f249d8b96c7d0019e27 < "$image"
+  # Test with pinned hadolint/hadolint:v2.16.1-debian
+  docker run --rm --interactive docker.io/hadolint/hadolint@sha256:951bcea0b2477d88ccee6bb87c5b089a2f7820e47a0690ad57ba3e1595124d90 < "$image"
   # Test with replicated/dockerfilelint but last push more than 5 years ago...
   # docker run --rm --volume $(pwd)/$image:/app/Containerfile --workdir /app docker.io/replicated/dockerfilelint@sha256:15ce784e5847966b6d9a88cba348a9429f8b5212f6017180f10ce36b472dfe52 Containerfile
 done
@@ -158,15 +158,15 @@ done
 Linter for Go:
 
 ```bash
-# Test with pinned golangci/golangci-lint:v2.15.0
-docker run --rm --tty --volume $(pwd):/app --workdir /app docker.io/golangci/golangci-lint@sha256:fbfcfd12a6f8d7f1b97b3362ca80fc2a244d46863148c73cb88e7793af96c481 golangci-lint run --verbose
+# Test with pinned golangci/golangci-lint:v2.16.0
+docker run --rm --tty --volume $(pwd):/app --workdir /app docker.io/golangci/golangci-lint@sha256:8e228091f8898f4c47250baee41ec2a45efe3a4e8d34872a3d041b05ce86ff93 golangci-lint run --verbose
 ```
 
 Vulnerability/secret scanners:
 
 ```bash
-# Test with pinned docker.io/aquasec/trivy:0.76.2
-docker run --rm --volume $(pwd):/app --workdir /app docker.io/aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb repo .
+# Test with pinned docker.io/aquasec/trivy:0.77.0
+docker run --rm --volume $(pwd):/app --workdir /app docker.io/aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 repo .
 docker run --rm --volume $(pwd):/app --workdir /app docker.io/chainguard/grype:latest --name linuxfr.org-img --verbose dir:/app
 ```
 

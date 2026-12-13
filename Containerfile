@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build
-FROM docker.io/golang:1.27.4-alpine3.24 AS build
+FROM docker.io/golang:1.27.5-alpine3.24 AS build
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ RUN go fmt && go vet && go fix \
   && diff ./img.go.bak ./img.go \
   && go build -trimpath -o img-LinuxFr.org
 
-RUN go install golang.org/x/vuln/cmd/govulncheck@v1.10.0 \
+RUN go install golang.org/x/vuln/cmd/govulncheck@v1.11.0 \
   && govulncheck -show verbose ./... \
   && govulncheck -show verbose --mode=binary img-LinuxFr.org
 
